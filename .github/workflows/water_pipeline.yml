@@ -1,0 +1,31 @@
+name: Kriteria 1 - Water Quality Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  data-preprocessing-job:
+    runs-on: ubuntu-latest
+    
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12.7'
+          
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+        
+      - name: Run Water Preprocessing
+        run: python preprocessing/automate_water.py
+        
+      - name: Upload Clean Data
+        uses: actions/upload-artifact@v4
+        with:
+          name: clean-water-dataset
+          path: preprocessing/water_preprocessing/
